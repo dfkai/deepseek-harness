@@ -30,7 +30,7 @@ const zeroBuckets = (): TokenUsageProjection => ({
 
 const bucketsFrom = (usage: TokenUsage): TokenUsageProjection => ({
   uncachedInputTokens: usage.inputTokens,
-  outputTokens: usage.outputTokens,
+  outputTokens: usage.outputTokens + (usage.reasoningTokens ?? 0),
   cacheReadTokens: usage.cacheReadTokens ?? 0,
   cacheWriteTokens: usage.cacheWriteTokens ?? 0,
 })
@@ -136,7 +136,7 @@ ProjectionDefinition<'tokenUsage', TokenUsageState> = {
     }
   },
   view: state => state.totals,
-  stateVersion: 1,
+  stateVersion: 2,
 }
 
 /**
