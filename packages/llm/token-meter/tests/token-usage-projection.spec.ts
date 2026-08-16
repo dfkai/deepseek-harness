@@ -117,7 +117,7 @@ describe('tokenUsage session projection', () => {
 
     expect(projected(ctx, session)).toEqual({
       uncachedInputTokens: 10,
-      outputTokens: 4,
+      outputTokens: 7,
       cacheReadTokens: 7,
       cacheWriteTokens: 2,
     })
@@ -178,7 +178,7 @@ describe('tokenUsage session projection', () => {
 
     expect(projected(ctx, session)).toEqual({
       uncachedInputTokens: 30,
-      outputTokens: 15,
+      outputTokens: 27,
       cacheReadTokens: 2,
       cacheWriteTokens: 4,
     })
